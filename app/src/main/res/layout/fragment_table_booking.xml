@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_light"
+    tools:ignore="HardcodedText,Autofill">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⬅️ رجوع"
+            android:textColor="@color/nazareth_primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:padding="4dp"
+            android:layout_marginBottom="12dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/tvBookingTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📅 حجز طاولة في الناصرة"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/nazareth_primary"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvBookingRestaurant"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="المطعم: مطعم تشرين"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/nazareth_gold"
+            android:layout_marginBottom="20dp" />
+
+        <EditText
+            android:id="@+id/etCustomerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="الاسم الكامل"
+            android:inputType="textPersonName"
+            android:padding="12dp"
+            android:background="@drawable/ic_launcher_background"
+            android:backgroundTint="@color/white"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etCustomerPhone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="رقم الهاتف (050xxxxxxx)"
+            android:inputType="phone"
+            android:padding="12dp"
+            android:background="@drawable/ic_launcher_background"
+            android:backgroundTint="@color/white"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etGuestsCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="عدد الأفراد / الأشخاص (مثال: 4)"
+            android:inputType="number"
+            android:padding="12dp"
+            android:background="@drawable/ic_launcher_background"
+            android:backgroundTint="@color/white"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="تاريخ الحجز (مثال: 2025-06-15)"
+            android:inputType="date"
+            android:padding="12dp"
+            android:background="@drawable/ic_launcher_background"
+            android:backgroundTint="@color/white"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="وقت الحجز (مثال: 20:00 مساءً)"
+            android:inputType="time"
+            android:padding="12dp"
+            android:background="@drawable/ic_launcher_background"
+            android:backgroundTint="@color/white"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="طلبات خاصة / ملاحظات أخرى"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:padding="12dp"
+            android:background="@drawable/ic_launcher_background"
+            android:backgroundTint="@color/white"
+            android:layout_marginBottom="24dp" />
+
+        <Button
+            android:id="@+id/btnConfirmBooking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="تأكيد حجز الطاولة 📅"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:padding="12dp"
+            android:backgroundTint="@color/nazareth_primary"
+            android:textColor="@color/white" />
+
+    </LinearLayout>
+
+</ScrollView>

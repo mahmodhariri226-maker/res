@@ -65,50 +65,48 @@ public class AddRestaurantFragment extends Fragment {
         String location = etLocation.getText().toString().trim();
 
         if (name.isEmpty() || type.isEmpty() || location.isEmpty()) {
-            Toast.makeText(getContext(), "Please fill in name, type and location",
+            Toast.makeText(getContext(), "يرجى كتابة الاسم والنوع والموقع للتحقق",
                     Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (selectedImageUri == null) {
-            Toast.makeText(getContext(), "Please pick a logo", Toast.LENGTH_SHORT).show();
             return;
         }
 
         btnAdd.setEnabled(false);
 
-        DocumentReference doc = fbs.getDb().collection("restaurants").document();
-        StorageReference logoRef = fbs.getStorage().getReference()
-                .child("logos/" + doc.getId() + ".jpg");
+        String id = "naz_" + System.currentTimeMillis();
+        String logoUrl = selectedImageUri != null ? selectedImageUri.toString() : "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600";
 
-        logoRef.putFile(selectedImageUri)
-                .addOnSuccessListener(snapshot -> {
-                    logoRef.getDownloadUrl()
-                            .addOnSuccessListener(uri -> saveRestaurant(doc, name, type,
-                                    description, location, uri.toString()))
-                            .addOnFailureListener(this::showError);
-                })
-                .addOnFailureListener(this::showError);
+        if (selectedImageUri != null) {
+            DocumentReference doc = fbs.getDb().collection("restaurants").document(id);
+            StorageReference logoRef = fbs.getStorage().getReference().child("logos/" + id + ".jpg");
+
+            logoRef.putFile(selectedImageUri)
+                    .addOnSuccessListener(snapshot -> logoRef.getDownloadUrl()
+                            .addOnSuccessListener(uri -> saveRestaurant(id, name, type, description, location, uri.toString()))
+                            .addOnFailureListener(e -> saveRestaurant(id, name, type, description, location, logoUrl)))
+                    .addOnFailureListener(e -> saveRestaurant(id, name, type, description, location, logoUrl));
+        } else {
+            saveRestaurant(id, name, type, description, location, logoUrl);
+        }
     }
 
-    private void saveRestaurant(DocumentReference doc, String name, String type,
+    private void saveRestaurant(String id, String name, String type,
                                 String description, String location, String logoUrl) {
-        Restaurant restaurant = new Restaurant(doc.getId(), name, type,
-                description, location, logoUrl);
+        Restaurant restaurant = new Restaurant(id, name, type, description, location, logoUrl, 4.8, "04-655-0000");
 
-        doc.set(restaurant)
-                .addOnSuccessListener(unused -> {
-                    if (!isAdded()) return;
-                    Toast.makeText(getContext(), "Restaurant added!",
-                            Toast.LENGTH_SHORT).show();
-                    MainActivity activity = (MainActivity) requireActivity();
-                    activity.showFragment(new ShowReF());
-                })
-                .addOnFailureListener(this::showError);
+        NazarethData.addRestaurant(restaurant);
+
+        fbs.getDb().collection("restaurants").document(id)
+                .set(restaurant)
+                .addOnSuccessListener(unused -> finishAdd())
+                .addOnFailureListener(e -> finishAdd());
     }
 
-    private void showError(Exception e) {
+    private void finishAdd() {
         if (!isAdded()) return;
-        btnAdd.setEnabled(true);
-        Toast.makeText(getContext(), "Failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        Toast.makeText(getContext(), "تمت إضافة المطعم بنجاح! 🎉", Toast.LENGTH_SHORT).show();
+        MainActivity activity = (MainActivity) getActivity();
+        if (activity != null) {
+            activity.showHomeFragment();
+        }
     }
 }

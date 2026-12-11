@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:gravity="center_vertical"
+    tools:ignore="HardcodedText">
+
+    <TextView
+        android:id="@+id/tvCartFoodName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="اسم الوجبة"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary" />
+
+    <TextView
+        android:id="@+id/tvCartQuantity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="x 2"
+        android:textSize="14sp"
+        android:textColor="@color/nazareth_primary"
+        android:textStyle="bold"
+        android:paddingHorizontal="12dp" />
+
+    <TextView
+        android:id="@+id/tvCartPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="110.0 ₪"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="@color/nazareth_gold" />
+
+</LinearLayout>

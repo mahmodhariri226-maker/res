@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_light"
+    tools:ignore="HardcodedText,Autofill">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/nazareth_primary"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏰 مطاعم الناصرة (Nazareth)"
+            android:textColor="@color/white"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="احجز طاولتك أو اطلب أشهى المأكولات الآن"
+            android:textColor="@color/nazareth_gold_light"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp" />
+
+        <LinearLayout
+            android:id="@+id/layoutAdminBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚙️ وضع مسؤول النظام (الأدمن)"
+                android:textColor="@color/nazareth_gold"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnAddRestaurantAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="➕ إضافة مطعم جديد بالناصرة"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:backgroundTint="@color/nazareth_gold"
+                android:textColor="@color/black"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="🔍 ابحث عن مطعم في الناصرة..."
+            android:background="@drawable/ic_launcher_background"
+            android:backgroundTint="@color/white"
+            android:padding="12dp"
+            android:textSize="14sp"
+            android:inputType="text"
+            android:layout_marginTop="14dp" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvNazarethRestaurants"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingVertical="8dp" />
+
+</LinearLayout>
